@@ -9,6 +9,8 @@ from typing import Any, Dict
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi.staticfiles import StaticFiles
+
 
 from agents.orchestrator import OrchestratorAgent
 
@@ -27,6 +29,7 @@ class OnboardingRequest(BaseModel):
 
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
 orchestrator = OrchestratorAgent()
 last_result: Dict[str, Any] = {}
 LOG_FILE = _default_log_path()

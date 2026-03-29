@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoFlow AI - Employee Onboarding</title>
+    <style>
+      /* Center the main card on the screen */
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      .card {
+        background: #ffffff;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 420px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-top: 0;
+        color: #0a2a66;
+      }
+
+      label {
+        display: block;
+        margin-top: 16px;
+        font-weight: bold;
+        color: #0a2a66;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #cdd6f6;
+        border-radius: 6px;
+      }
+
+      button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        background: #1c4ed8;
+        color: #ffffff;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #153ab5;
+      }
+
+      .section {
+        margin-top: 24px;
+        padding: 16px;
+        border: 1px solid #e1e5f2;
+        border-radius: 8px;
+        background: #fafbff;
+      }
+
+      pre {
+        margin: 0;
+        font-size: 14px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Open this page after running the FastAPI server at http://127.0.0.1:8000/static/index.html -->
+    <div class="card">
+      <h1>AutoFlow AI - Employee Onboarding</h1>
+      <form id="onboardingForm">
+        <!-- Basic input fields for the onboarding data -->
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Optional" />
+
+        <label for="role">Role</label>
+        <input id="role" name="role" type="text" placeholder="Optional" />
+
+        <button type="submit">Start Onboarding</button>
+      </form>
+
+      <button id="viewLogs">View Logs</button>
+
+      <div class="section">
+        <h2>Final Result</h2>
+        <pre id="resultOutput">Waiting for submission...</pre>
+      </div>
+
+      <div class="section">
+        <h2>Logs</h2>
+        <pre id="logsOutput">No logs loaded yet.</pre>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("onboardingForm");
+      const resultOutput = document.getElementById("resultOutput");
+      const logsOutput = document.getElementById("logsOutput");
+      const viewLogsBtn = document.getElementById("viewLogs");
+      const API_BASE = "http://127.0.0.1:8000";
+
+      // Send onboarding data to the backend using fetch and async/await.
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const payload = {
+          name: form.name.value,
+          email: form.email.value,
+          role: form.role.value,
+        };
+
+        try {
+          const response = await fetch(`${API_BASE}/start-onboarding`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json();
+          resultOutput.textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+          resultOutput.textContent = `Error: ${error}`;
+        }
+      });
+
+      // Load logs from the backend and show them on the page.
+      viewLogsBtn.addEventListener("click", async () => {
+        try {
+          const response = await fetch(`${API_BASE}/logs`);
+          const logs = await response.json();
+          logsOutput.textContent = JSON.stringify(logs, null, 2);
+        } catch (error) {
+          logsOutput.textContent = `Error: ${error}`;
+        }
+      });
+    </script>
+  </body>
+</html>

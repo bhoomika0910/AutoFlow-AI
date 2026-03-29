@@ -106,5 +106,41 @@
     "action": "Workflow finished",
     "status": "SUCCESS",
     "timestamp": "2026-03-29T15:57:39.722302"
+  },
+  {
+    "step": "start",
+    "action": "Starting onboarding workflow",
+    "status": "SUCCESS",
+    "timestamp": "2026-03-29T16:10:37.130269"
+  },
+  {
+    "step": "validate",
+    "action": "Validated employee data",
+    "status": "SUCCESS",
+    "timestamp": "2026-03-29T16:10:37.145564"
+  },
+  {
+    "step": "generate_id",
+    "action": "Generated employee ID",
+    "status": "SUCCESS",
+    "timestamp": "2026-03-29T16:10:37.175660"
+  },
+  {
+    "step": "assign_laptop",
+    "action": "Assigned laptop",
+    "status": "SUCCESS",
+    "timestamp": "2026-03-29T16:10:37.198115"
+  },
+  {
+    "step": "verify",
+    "action": "Verified onboarding data",
+    "status": "SUCCESS",
+    "timestamp": "2026-03-29T16:10:37.214532"
+  },
+  {
+    "step": "complete",
+    "action": "Workflow finished",
+    "status": "SUCCESS",
+    "timestamp": "2026-03-29T16:10:37.236524"
   }
 ]

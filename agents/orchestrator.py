@@ -1,9 +1,17 @@
 """Runs the full onboarding workflow using very small agents."""
 
-from data_agent import DataAgent
-from execution_agent import ExecutionAgent
-from verification_agent import VerificationAgent
-from audit_agent import AuditAgent
+try:
+    # Allow imports when agents is treated as a package.
+    from .data_agent import DataAgent
+    from .execution_agent import ExecutionAgent
+    from .verification_agent import VerificationAgent
+    from .audit_agent import AuditAgent
+except ImportError:
+    # Fallback so the module can still run directly.
+    from data_agent import DataAgent
+    from execution_agent import ExecutionAgent
+    from verification_agent import VerificationAgent
+    from audit_agent import AuditAgent
 
 
 class OrchestratorAgent:

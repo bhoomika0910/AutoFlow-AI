@@ -1,65 +1,60 @@
-# AutoFlow AI 🚀
+# 🚀 AutoFlow AI
 
-### Autonomous Multi-Agent Workflow System for Enterprise Processes
+### Autonomous Multi-Agent Workflow System
 
-## 📌 Problem
+## 💡 Problem
 
-Enterprise workflows like employee onboarding involve multiple manual steps, delays, and human errors. These inefficiencies lead to increased operational cost and poor employee experience.
+Enterprise workflows like employee onboarding are manual, time-consuming, and error-prone.
 
-## 💡 Solution
+## ⚙️ Solution
 
-AutoFlow AI is a multi-agent system that autonomously executes an end-to-end onboarding workflow. It detects failures, self-corrects errors, and maintains a complete audit trail of every decision.
+AutoFlow AI uses multiple AI agents to automate workflows end-to-end with minimal human intervention.
 
-## 🧠 How It Works
-
-The system uses multiple agents:
+## 🧠 Agents
 
 * Orchestrator Agent → Controls workflow
 * Data Agent → Validates input
 * Execution Agent → Performs tasks
-* Verification Agent → Checks completion
+* Verification Agent → Checks correctness
 * Audit Agent → Logs all actions
 
 ## 🔄 Workflow
 
-1. User inputs employee details
-2. System validates data
-3. Generates employee ID
-4. Assigns resources (email, laptop)
-5. Verifies completion
-6. Logs all actions
+1. Input employee details
+2. Validate data
+3. Generate employee ID
+4. Assign laptop
+5. Verify completion
+6. Log every step
+
+## 🚨 Features
+
+* Autonomous execution
+* Error handling & retry
+* Self-correction (missing email auto-generated)
+* Full audit trail
 
 ## ⚙️ Tech Stack
 
 * Python + FastAPI
 * HTML, CSS, JavaScript
-* JSON-based logging
+* JSON logs
 
-## 🚨 Key Features
-
-* Autonomous execution
-* Error detection & retry
-* Self-correction (e.g., missing email)
-* Full audit trail
-
-## ▶️ How to Run
+## ▶️ Run Project
 
 ```bash
 pip install fastapi uvicorn
 uvicorn main:app --reload
 ```
 
-Open browser:
-http://127.0.0.1:8000
+Open:
+http://127.0.0.1:8000/static/index.html
 
-## 📊 Example Output
+## 📊 Output
 
-* Employee onboarded successfully
-* Logs show each step taken
-
-## 👩‍💻 Author
-
-Bhoomika Agarwal
+* Automated onboarding
+* Step-by-step logs
+* Transparent decision tracking
 
 ---
 
